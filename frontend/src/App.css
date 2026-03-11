@@ -1,38 +1,89 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Header */
+.header {
+  background: white;
+  padding: 1rem 2rem;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+}
+
+/* Filtravimo juosta */
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.filter-btn {
+  background: white;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+.filter-btn.active {
+  background: var(--primary);
   color: white;
+  border-color: var(--primary);
 }
 
-.App-link {
-  color: #61dafb;
+/* Autentifikacijos formų centravimas */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.error-msg {
+  color: var(--danger);
+  background: #fef2f2;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Klausimų/Atsakymų papildomi stiliai */
+.status-tag {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: #f1f5f9;
+}
+
+.answer-card {
+  border-left: 4px solid var(--primary);
+}
+
+.btn-icon {
+  background: #f1f5f9;
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+}
+
+.btn-delete {
+  background: none;
+  color: var(--danger);
+  padding: 0;
 }
