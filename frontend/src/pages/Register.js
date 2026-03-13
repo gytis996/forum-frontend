@@ -7,6 +7,7 @@ export default function Register({ setPage }) {
     email: "",
     password: "",
   });
+
   const [error, setError] = useState("");
 
   const handleRegister = async (e) => {
@@ -14,15 +15,16 @@ export default function Register({ setPage }) {
     setError("");
 
     if (formData.password.length < 5) {
-      return setError("Slaptažodis turi būti bent 5 simbolių ilgio.");
+      return setError("Slaptažodis turi būti bent 5 simbolių.");
     }
 
     try {
-      const res = await fetch(API + "/api/auth/register", {
+      const res = await fetch(`${API}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
+
       const data = await res.json();
 
       if (res.ok) {
@@ -30,75 +32,55 @@ export default function Register({ setPage }) {
       } else {
         setError(data.message || "Registracijos klaida");
       }
-    } catch (err) {
+    } catch {
       setError("Nepavyko prisijungti prie serverio");
     }
   };
 
   return (
-    <div className="card" style={{ maxWidth: "400px", margin: "100px auto" }}>
-      <h2 style={{ textAlign: "center", color: "var(--primary)" }}>
-        Sukurti paskyrą
-      </h2>
+    <div className="auth-wrapper">
+      <div className="card auth-card">
+        <h2 className="text-center">Sukurti paskyrą</h2>
 
-      {error && (
-        <div
-          style={{
-            color: "#ef4444",
-            marginBottom: "1rem",
-            fontSize: "0.9rem",
-            textAlign: "center",
-          }}
-        >
-          {error}
-        </div>
-      )}
+        {error && <div className="error-msg">{error}</div>}
 
-      <form onSubmit={handleRegister}>
-        <input
-          placeholder="Vardas"
-          required
-          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-        />
-        <input
-          type="email"
-          placeholder="El. paštas"
-          required
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-        />
-        <input
-          type="password"
-          placeholder="Slaptažodis"
-          required
-          onChange={(e) =>
-            setFormData({ ...formData, password: e.target.value })
-          }
-        />
-        <button type="submit" style={{ width: "100%", marginTop: "1rem" }}>
-          Registruotis
-        </button>
-      </form>
+        <form onSubmit={handleRegister}>
+          <input
+            placeholder="Vardas"
+            required
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+          />
 
-      <p
-        style={{
-          textAlign: "center",
-          marginTop: "1.5rem",
-          fontSize: "0.9rem",
-          color: "var(--text-light)",
-        }}
-      >
-        Jau turite paskyrą?{" "}
-        <span
-          style={{
-            color: "var(--primary)",
-            cursor: "pointer",
-            fontWeight: "600",
-          }}
-          onClick={() => setPage("login")}
-        >
-          Prisijungti
-        </span>
-      </p>
+          <input
+            type="email"
+            placeholder="El. paštas"
+            required
+            onChange={(e) =>
+              setFormData({ ...formData, email: e.target.value })
+            }
+          />
+
+          <input
+            type="password"
+            placeholder="Slaptažodis"
+            required
+            onChange={(e) =>
+              setFormData({ ...formData, password: e.target.value })
+            }
+          />
+
+          <button type="submit" style={{ marginTop: "1rem", width: "100%" }}>
+            Registruotis
+          </button>
+        </form>
+
+        <p className="text-center" style={{ marginTop: "20px" }}>
+          Jau turite paskyrą?{" "}
+          <span className="logo" onClick={() => setPage("login")}>
+            Prisijungti
+          </span>
+        </p>
+      </div>
     </div>
   );
 }

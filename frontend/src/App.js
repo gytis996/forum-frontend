@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import "./App.css";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Questions from "./pages/Questions";
@@ -11,7 +13,7 @@ export default function App() {
     if (token) setPage("questions");
   }, [token]);
 
-  const handleLogout = () => {
+  const logout = () => {
     localStorage.removeItem("token");
     setToken(null);
     setPage("login");
@@ -19,19 +21,24 @@ export default function App() {
 
   return (
     <div>
-      <header>
-        <h2 style={{ margin: 0, color: "var(--primary)" }}>ForumApp</h2>
+      <header className="main-header">
+        <h2 className="logo" onClick={() => token && setPage("questions")}>
+          Tiesiai per aplinkui
+        </h2>
+
         {token && (
-          <button onClick={handleLogout} style={{ background: "#ef4444" }}>
-            Logout
+          <button className="btn-danger" onClick={logout}>
+            Atsijungti
           </button>
         )}
       </header>
 
-      <main className="container">
+      <main>
         {page === "login" && <Login setPage={setPage} setToken={setToken} />}
+
         {page === "register" && <Register setPage={setPage} />}
-        {page === "questions" && <Questions />}
+
+        {page === "questions" && token && <Questions />}
       </main>
     </div>
   );

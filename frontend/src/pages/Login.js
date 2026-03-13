@@ -9,13 +9,16 @@ export default function Login({ setPage, setToken }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+
     try {
       const res = await fetch(`${API}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+
       const data = await res.json();
+
       if (data.token) {
         localStorage.setItem("token", data.token);
         setToken(data.token);
@@ -23,36 +26,45 @@ export default function Login({ setPage, setToken }) {
       } else {
         setError(data.message);
       }
-    } catch (err) {
-      setError("Serverio ryšio klaida");
+    } catch {
+      setError("Server error");
     }
   };
 
   return (
     <div className="auth-wrapper">
       <div className="card auth-card">
-        <h2 style={{ textAlign: "center" }}>Prisijungti</h2>
+        <h2 className="text-center">Prisijungti</h2>
+
         {error && <div className="error-msg">{error}</div>}
+
         <form onSubmit={handleLogin}>
           <input
             type="email"
-            placeholder="El. paštas"
+            placeholder="Email"
             required
             onChange={(e) => setEmail(e.target.value)}
           />
+
           <input
             type="password"
-            placeholder="Slaptažodis"
+            placeholder="Password"
             required
             onChange={(e) => setPassword(e.target.value)}
           />
-          <button type="submit" style={{ width: "100%", marginTop: "1rem" }}>
+
+          <button type="submit" style={{ marginTop: "1rem", width: "100%" }}>
             Prisijungti
           </button>
         </form>
-        <p style={{ textAlign: "center", marginTop: "1.5rem" }}>
+
+        <p className="text-center" style={{ marginTop: "20px" }}>
           Neturite paskyros?{" "}
-          <span className="link" onClick={() => setPage("register")}>
+          <span
+            className="logo"
+            style={{ fontSize: "14px" }}
+            onClick={() => setPage("register")}
+          >
             Registruotis
           </span>
         </p>
