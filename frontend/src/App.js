@@ -28,7 +28,7 @@ export default function App() {
 
         {token && (
           <button className="btn-danger" onClick={logout}>
-            Atsijungti
+            Log out
           </button>
         )}
       </header>

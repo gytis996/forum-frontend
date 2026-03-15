@@ -1,5 +1,5 @@
 :root {
-  --primary: #4f46e5;
+  --primary: #292663;
   --primary-hover: #4338ca;
   --danger: #ef4444;
   --success: #22c55e;
@@ -45,7 +45,7 @@ body {
   cursor: pointer;
 }
 
-/* Cards */
+/* ------------Cards----------------- */
 
 .card {
   background: var(--card-bg);
@@ -56,7 +56,7 @@ body {
   margin-bottom: 20px;
 }
 
-/* Auth */
+/* --------Auth */
 
 .auth-wrapper {
   display: flex;
@@ -69,8 +69,6 @@ body {
   max-width: 420px;
   width: 100%;
 }
-
-/* Flex helpers */
 
 .flex-between {
   display: flex;
@@ -88,8 +86,6 @@ body {
   text-align: center;
 }
 
-/* Inputs */
-
 input,
 textarea {
   width: 100%;
@@ -101,7 +97,16 @@ textarea {
 }
 
 textarea {
-  resize: vertical;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  margin-top: 10px;
+
+  resize: none;
+  min-height: 100px;
+  box-sizing: border-box;
 }
 
 /* Buttons */
@@ -122,7 +127,7 @@ button:hover {
   opacity: 0.9;
 }
 
-.btn-danger {
+.btn-dislike {
   background: var(--danger);
 }
 
@@ -132,9 +137,14 @@ button:hover {
 
 .btn-secondary {
   background: var(--secondary);
+  margin-bottom: 1rem;
 }
 
-/* Question */
+.btn-danger {
+  background: var(--danger);
+}
+
+/* ----------------Question ----------------*/
 
 .question-text {
   font-size: 16px;
@@ -145,7 +155,7 @@ button:hover {
   color: var(--text-light);
 }
 
-/* Filter */
+/* ----------------Filter ------------------------*/
 
 .filter-bar {
   display: flex;
@@ -164,13 +174,13 @@ button:hover {
   color: white;
 }
 
-/* Rating */
+/* ----------------Rating ----------------*/
 
 .rating {
   font-weight: 600;
 }
 
-/* Error */
+/* ------Error------------------- */
 
 .error-msg {
   background: #fee2e2;
@@ -179,8 +189,6 @@ button:hover {
   border-radius: 6px;
   margin-bottom: 12px;
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
   .flex-between {

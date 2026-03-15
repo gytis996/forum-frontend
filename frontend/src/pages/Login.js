@@ -34,7 +34,7 @@ export default function Login({ setPage, setToken }) {
   return (
     <div className="auth-wrapper">
       <div className="card auth-card">
-        <h2 className="text-center">Prisijungti</h2>
+        <h2 className="text-center">Log in</h2>
 
         {error && <div className="error-msg">{error}</div>}
 
@@ -54,18 +54,18 @@ export default function Login({ setPage, setToken }) {
           />
 
           <button type="submit" style={{ marginTop: "1rem", width: "100%" }}>
-            Prisijungti
+            Log in
           </button>
         </form>
 
         <p className="text-center" style={{ marginTop: "20px" }}>
-          Neturite paskyros?{" "}
+          Don't have an account?{" "}
           <span
             className="logo"
             style={{ fontSize: "14px" }}
             onClick={() => setPage("register")}
           >
-            Registruotis
+            Register
           </span>
         </p>
       </div>

@@ -14,6 +14,7 @@ export default function QuestionPage({ questionId, goBack }) {
 
   useEffect(() => {
     loadAnswers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId]);
 
   const addAnswer = async () => {
@@ -39,7 +40,7 @@ export default function QuestionPage({ questionId, goBack }) {
   };
 
   const deleteAnswer = async (id) => {
-    if (!window.confirm("Ištrinti atsakymą?")) return;
+    if (!window.confirm("Delete answer?")) return;
     await fetch(`${API}/api/answers/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
@@ -50,40 +51,46 @@ export default function QuestionPage({ questionId, goBack }) {
   return (
     <div className="container">
       <button className="btn-secondary" onClick={goBack}>
-        ⬅ Atgal
+        Back
       </button>
 
       <div className="card">
-        <h3>Pridėti atsakymą</h3>
+        <h3>Add Answer</h3>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Jūsų atsakymas..."
+          placeholder="Your answer..."
           rows="3"
         />
-        <button onClick={addAnswer}>Siųsti</button>
+        <button onClick={addAnswer}>Submit</button>
       </div>
 
-      <h3>Atsakymai ({answers.length})</h3>
+      <h3>Answers ({answers.length})</h3>
       {answers.map((a) => (
         <div key={a._id} className="card">
           <p>{a.answer_text}</p>
           <div className="flex-between footer-border">
-            <span className="rating">
-              Reitingas: {a.gained_likes_number || 0}
-            </span>
+            <span className="rating">Rating: {a.gained_likes_number || 0}</span>
             <div className="flex-gap">
               <button
                 className="btn-success"
                 onClick={() => handleVote(a._id, "like")}
               >
-                Patinka
+                👍
               </button>
+
+              <button
+                className="btn-dislike"
+                onClick={() => handleVote(a._id, "dislike")}
+              >
+                👎
+              </button>
+
               <button
                 className="btn-danger"
                 onClick={() => deleteAnswer(a._id)}
               >
-                Trinti
+                Delete
               </button>
             </div>
           </div>

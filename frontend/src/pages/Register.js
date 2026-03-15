@@ -15,7 +15,7 @@ export default function Register({ setPage }) {
     setError("");
 
     if (formData.password.length < 5) {
-      return setError("Slaptažodis turi būti bent 5 simbolių.");
+      return setError("Password must be at least 5 characters long.");
     }
 
     try {
@@ -30,30 +30,30 @@ export default function Register({ setPage }) {
       if (res.ok) {
         setPage("login");
       } else {
-        setError(data.message || "Registracijos klaida");
+        setError(data.message || "Registration failed");
       }
     } catch {
-      setError("Nepavyko prisijungti prie serverio");
+      setError("Connect to server failed");
     }
   };
 
   return (
     <div className="auth-wrapper">
       <div className="card auth-card">
-        <h2 className="text-center">Sukurti paskyrą</h2>
+        <h2 className="text-center">Create Account</h2>
 
         {error && <div className="error-msg">{error}</div>}
 
         <form onSubmit={handleRegister}>
           <input
-            placeholder="Vardas"
+            placeholder="Name"
             required
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           />
 
           <input
             type="email"
-            placeholder="El. paštas"
+            placeholder="Email"
             required
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
@@ -62,7 +62,7 @@ export default function Register({ setPage }) {
 
           <input
             type="password"
-            placeholder="Slaptažodis"
+            placeholder="Password"
             required
             onChange={(e) =>
               setFormData({ ...formData, password: e.target.value })
@@ -70,14 +70,14 @@ export default function Register({ setPage }) {
           />
 
           <button type="submit" style={{ marginTop: "1rem", width: "100%" }}>
-            Registruotis
+            Register
           </button>
         </form>
 
         <p className="text-center" style={{ marginTop: "20px" }}>
-          Jau turite paskyrą?{" "}
+          Already have an account?{" "}
           <span className="logo" onClick={() => setPage("login")}>
-            Prisijungti
+            Log in
           </span>
         </p>
       </div>

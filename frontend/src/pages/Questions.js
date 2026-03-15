@@ -24,6 +24,7 @@ export default function Questions() {
 
   useEffect(() => {
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
 
   const ask = async () => {
@@ -43,7 +44,7 @@ export default function Questions() {
   };
 
   const deleteQuestion = async (id) => {
-    if (!window.confirm("Ištrinti klausimą?")) return;
+    if (!window.confirm("Delete question?")) return;
 
     await fetch(`${API}/api/questions/${id}`, {
       method: "DELETE",
@@ -64,16 +65,16 @@ export default function Questions() {
   return (
     <div className="container">
       <div className="card">
-        <h3>Užduoti klausimą</h3>
+        <h3>Ask question</h3>
 
         <div className="flex-between">
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Koks jūsų klausimas?"
+            placeholder="What is your question?"
           />
 
-          <button onClick={ask}>Skelbti</button>
+          <button onClick={ask}>Post</button>
         </div>
       </div>
 
@@ -84,11 +85,7 @@ export default function Questions() {
             className={`filter-btn ${filter === f ? "active" : ""}`}
             onClick={() => setFilter(f)}
           >
-            {f === "all"
-              ? "Visi"
-              : f === "answered"
-                ? "Atsakyti"
-                : "Laukiantys"}
+            {f === "all" ? "All" : f === "answered" ? "Answered" : "Unanswered"}
           </button>
         ))}
       </div>
@@ -101,8 +98,8 @@ export default function Questions() {
             </p>
 
             <small className="text-light">
-              {q.answerCount} atsakymų •{" "}
-              {q.isAnswered ? " Atsakyta" : "Nėra atsakymų"}
+              {q.answerCount} Answers •{" "}
+              {q.isAnswered ? "Answered" : "Unanswered"}
             </small>
           </div>
 
@@ -115,7 +112,7 @@ export default function Questions() {
               className="btn-danger"
               onClick={() => deleteQuestion(q._id)}
             >
-              Trinti
+              Delete
             </button>
           </div>
         </div>
